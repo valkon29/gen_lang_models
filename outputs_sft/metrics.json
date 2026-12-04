@@ -1,0 +1,40 @@
+{
+  "val": {
+    "base": {
+      "checks": {
+        "language": 20,
+        "structure": 0,
+        "labels": 0,
+        "word_count": 2,
+        "no_repetition": 16
+      },
+      "labels_parsed": 0,
+      "urgency_acc": 0.0,
+      "who_acc": 0.0,
+      "category_acc": 0.0,
+      "difficulty_mae": null
+    },
+    "sft": {
+      "checks": {
+        "language": 20,
+        "structure": 18,
+        "labels": 19,
+        "word_count": 20,
+        "no_repetition": 20
+      },
+      "labels_parsed": 19,
+      "urgency_acc": 0.55,
+      "who_acc": 0.95,
+      "category_acc": 0.3,
+      "difficulty_mae": 1.0
+    }
+  },
+  "bench": {
+    "base_total": 22,
+    "sft_total": 20,
+    "max_positive": 556,
+    "wins_base": 7,
+    "wins_sft": 8,
+    "ties": 15
+  }
+}

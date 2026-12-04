@@ -1,79 +1,89 @@
 # -*- coding: utf-8 -*-
-"""Тесты автопроверок: каждая проверка ловит свой типовой дефект и не роняет корректные ответы."""
-import sys
+"""Юнит-тесты автопроверок: каждый критерий ловит свой дефект, эталон проходит всё."""
+
 import unittest
 
-sys.path.insert(0, ".")
-from checks import check_answer
+import checks
 
-GOOD = """Поливайте фикус Бенджамина зимой умеренно:
-- дайте верхнему слою грунта просохнуть на 3–4 см;
-- примерно раз в 7–10 дней, в зависимости от температуры;
-- используйте отстоянную воду комнатной температуры.
+GOOD = """Листья вянут при мокрой земле чаще всего из-за залива корней: корни
+задыхаются без кислорода и гибнут, растение не может пить воду. Проверьте
+дренаж и режим полива.
+Что сделать:
+1. Достаньте растение из горшка и осмотрите корни.
+2. Гнилые тёмные корни обрежьте до светлых срезов.
+3. Пересадите в рыхлый грунт с дренажем и поливайте реже.
 
-Зимой рост замедляется, и перелив опаснее недолива: в холодной сырой земле корни легко загнивают."""
-
-# Дефект 1: ответ на английском
-BAD_LANGUAGE = """Water your ficus once a week in winter. Let the soil dry out between waterings.
-- Use room temperature water
-- Reduce fertilizing until spring"""
-
-# Дефект 2: нет списка рекомендаций
-BAD_FORMAT = """Зимой фикус Бенджамина поливают реже, примерно раз в семь или десять дней, ориентируясь на просыхание верхнего слоя грунта на несколько сантиметров. Вода должна быть отстоянной и комнатной температуры, лишнюю воду из поддона лучше сливать, чтобы не загнили корни.""" + " " * 100
-
-# Дефект 3: зацикливание
-BAD_REPETITION = """Уход за фикусом:
-- поливайте умеренно
-- поливайте умеренно
-- поставьте на светлое место
-
-Поливайте умеренно, поливайте умеренно, поливайте умеренно и не забывайте поливать умеренно.""" + " " * 60
-
-# Дефект 4: слишком короткий ответ
-BAD_SHORT = "Поливайте реже."
-
-# Дефект 5: слишком длинный ответ (простыня)
-BAD_LONG = "Поливайте умеренно. " * 400
+Срочность: скоро
+Кто: сам
+Категория: полив и корни
+Сложность: 3/10"""
 
 
-class TestChecks(unittest.TestCase):
-    def test_good_answer_passes_all(self):
-        res = check_answer(GOOD)
-        for name in ("language", "list_format", "no_repetition", "length", "passed"):
-            self.assertTrue(res[name], f"good answer failed: {name}")
+class ChecksTests(unittest.TestCase):
+    def test_good_answer_passes(self):
+        res = checks.check_answer(GOOD)
+        self.assertTrue(all(res.values()), res)
 
-    def test_english_answer_fails_language_only(self):
-        res = check_answer(BAD_LANGUAGE)
-        self.assertFalse(res["language"])
-        self.assertTrue(res["list_format"])
-        self.assertFalse(res["passed"])
+    def test_language_english(self):
+        bad = "Water your plant " * 30
+        self.assertFalse(checks.check_language(bad))
 
-    def test_no_list_fails_format_only(self):
-        res = check_answer(BAD_FORMAT)
-        self.assertFalse(res["list_format"])
-        self.assertTrue(res["language"])
-        self.assertFalse(res["passed"])
+    def test_language_russian_with_latin_name(self):
+        text = "Фаленопсис Phalaenopsis — орхидея, " + "поливайте осторожно " * 10
+        self.assertTrue(checks.check_language(text))
 
-    def test_loop_fails_repetition_only(self):
-        res = check_answer(BAD_REPETITION)
-        self.assertFalse(res["no_repetition"])
-        self.assertTrue(res["list_format"])
-        self.assertFalse(res["passed"])
+    def test_language_cjk_hieroglyphs(self):
+        text = GOOD.replace("Пересадите в рыхлый грунт", "Пересадите в рыхлый грунт堆积的落叶")
+        self.assertFalse(checks.check_language(text))
 
-    def test_too_short_fails_length(self):
-        res = check_answer(BAD_SHORT)
-        self.assertFalse(res["length"])
-        self.assertFalse(res["passed"])
+    def test_structure_no_block(self):
+        text = GOOD.replace("Что сделать:", "Рекомендации:")
+        self.assertFalse(checks.check_structure(text))
 
-    def test_too_long_fails_length(self):
-        res = check_answer(BAD_LONG)
-        self.assertFalse(res["length"])
-        self.assertFalse(res["passed"])
+    def test_structure_numbering_gap(self):
+        text = GOOD.replace("2. Гнилые", "3. Гнилые")
+        self.assertFalse(checks.check_structure(text))
 
-    def test_latin_plant_name_does_not_break_language_check(self):
-        answer = GOOD.replace("фикус Бенджамина", "орхидею Phalaenopsis")
-        self.assertTrue(check_answer(answer)["language"])
+    def test_structure_one_step(self):
+        text = GOOD.replace("2. Гнилые тёмные корни обрежьте до светлых срезов.\n", "") \
+                   .replace("3. Пересадите в рыхлый грунт с дренажем и поливайте реже.\n", "")
+        self.assertFalse(checks.check_structure(text))
+
+    def test_labels_wrong_order(self):
+        lines = GOOD.splitlines()
+        lines[-4], lines[-3] = lines[-3], lines[-4]  # Кто выше Срочности
+        self.assertFalse(checks.check_labels("\n".join(lines)))
+
+    def test_labels_invalid_value(self):
+        text = GOOD.replace("Срочность: скоро", "Срочность: немедленно")
+        self.assertFalse(checks.check_labels(text))
+
+    def test_labels_missing_line(self):
+        text = GOOD.replace("Категория: полив и корни\n", "")
+        self.assertFalse(checks.check_labels(text))
+
+    def test_parse_labels(self):
+        labels = checks.parse_labels(GOOD)
+        self.assertEqual(labels["срочность"], "скоро")
+        self.assertEqual(labels["кто"], "сам")
+        self.assertEqual(labels["категория"], "полив и корни")
+        self.assertEqual(labels["сложность"], 3)
+
+    def test_word_count_too_long(self):
+        words = ["слово"] * 160 + [""] * 0
+        text = GOOD + " " + " ".join(words)
+        self.assertFalse(checks.check_word_count(text))
+
+    def test_word_count_too_short(self):
+        self.assertFalse(checks.check_word_count("Поливайте реже."))
+
+    def test_no_repetition_loop(self):
+        text = GOOD + "\n" + "Полейте растение. " * 20
+        self.assertFalse(checks.check_no_repetition(text))
+
+    def test_no_repetition_good(self):
+        self.assertTrue(checks.check_no_repetition(GOOD))
 
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    unittest.main()

@@ -1,0 +1,49 @@
+{
+  "val": {
+    "sft": {
+      "checks": {
+        "language": 20,
+        "structure": 18,
+        "labels": 20,
+        "word_count": 20,
+        "no_repetition": 20
+      },
+      "labels_parsed": 20,
+      "urgency_acc": 0.5,
+      "who_acc": 1.0,
+      "category_acc": 0.5,
+      "difficulty_mae": 1.1
+    },
+    "dpo": {
+      "checks": {
+        "language": 20,
+        "structure": 20,
+        "labels": 19,
+        "word_count": 20,
+        "no_repetition": 20
+      },
+      "labels_parsed": 19,
+      "urgency_acc": 0.35,
+      "who_acc": 0.95,
+      "category_acc": 0.4,
+      "difficulty_mae": 1.631578947368421
+    }
+  },
+  "bench": {
+    "sft_total": 43,
+    "dpo_total": 61,
+    "max_positive": 556,
+    "crit_sft": 16,
+    "crit_dpo": 18,
+    "traps_sft": 5,
+    "traps_dpo": 3,
+    "wins_sft": 6,
+    "wins_dpo": 11,
+    "ties": 12
+  },
+  "pairwise": {
+    "wins_dpo": 29,
+    "wins_sft": 21,
+    "total": 50
+  }
+}
