@@ -1,0 +1,374 @@
+{
+  "settings": {
+    "runs": [
+      "greedy",
+      "s1",
+      "s2"
+    ],
+    "sample_t": 0.7,
+    "sample_top_p": 0.9,
+    "dpo_v2": {
+      "beta": 0.1,
+      "lr": 5e-05,
+      "epochs": 2,
+      "min_gap": 2
+    }
+  },
+  "partA_pairwise_rk2_both_orders": {
+    "yandexgpt-lite": {
+      "judge": "yandexgpt-lite",
+      "n": 50,
+      "wins_sft": 9,
+      "wins_dpo": 15,
+      "ties_by_position": 26,
+      "p": 0.30745625495910645,
+      "first_position_share": 0.76,
+      "position_bias_p": 1.8100026213029256e-07
+    }
+  },
+  "preference_v2": {
+    "pairs": 45,
+    "skipped": {
+      "разрыв < 2": 2,
+      "нет чистого кандидата": 3
+    }
+  },
+  "dpo_v2_evals": [
+    {
+      "eval_loss": 0.5896978974342346,
+      "eval_runtime": 17.035,
+      "eval_samples_per_second": 0.528,
+      "eval_steps_per_second": 0.117,
+      "eval_entropy": 0.7203964293003082,
+      "eval_num_tokens": 34058.0,
+      "eval_logits/chosen": -1.9114573824885548,
+      "eval_logits/rejected": -1.9183369119636677,
+      "eval_mean_token_accuracy": 0.8096918761730194,
+      "eval_rewards/chosen": 0.061519908951595426,
+      "eval_rewards/rejected": -0.03411632031202316,
+      "eval_rewards/accuracies": 0.4375,
+      "eval_rewards/margins": 0.09563623741269112,
+      "eval_logps/chosen": -144.6986312866211,
+      "eval_logps/rejected": -188.57579803466797,
+      "epoch": 1.0,
+      "step": 9
+    },
+    {
+      "eval_loss": 0.5703122615814209,
+      "eval_runtime": 16.9441,
+      "eval_samples_per_second": 0.531,
+      "eval_steps_per_second": 0.118,
+      "eval_entropy": 0.7198769450187683,
+      "eval_num_tokens": 68116.0,
+      "eval_logits/chosen": -1.9198599069776334,
+      "eval_logits/rejected": -1.9246663458882698,
+      "eval_mean_token_accuracy": 0.8090274333953857,
+      "eval_rewards/chosen": 0.08208055421710014,
+      "eval_rewards/rejected": -0.11974142864346504,
+      "eval_rewards/accuracies": 0.875,
+      "eval_rewards/margins": 0.20182199776172638,
+      "eval_logps/chosen": -144.4930191040039,
+      "eval_logps/rejected": -189.43204498291016,
+      "epoch": 2.0,
+      "step": 18
+    }
+  ],
+  "val": {
+    "sft": {
+      "greedy": {
+        "language": 20,
+        "script_purity": 17,
+        "structure": 20,
+        "labels": 20,
+        "word_count": 20,
+        "no_repetition": 20,
+        "urgency": 8,
+        "category": 8,
+        "difficulty_pm1": 7
+      },
+      "s1": {
+        "language": 20,
+        "script_purity": 10,
+        "structure": 19,
+        "labels": 20,
+        "word_count": 20,
+        "no_repetition": 20,
+        "urgency": 11,
+        "category": 7,
+        "difficulty_pm1": 8
+      },
+      "s2": {
+        "language": 20,
+        "script_purity": 13,
+        "structure": 20,
+        "labels": 20,
+        "word_count": 20,
+        "no_repetition": 20,
+        "urgency": 10,
+        "category": 6,
+        "difficulty_pm1": 6
+      }
+    },
+    "dpo_v1": {
+      "greedy": {
+        "language": 20,
+        "script_purity": 15,
+        "structure": 20,
+        "labels": 19,
+        "word_count": 20,
+        "no_repetition": 20,
+        "urgency": 7,
+        "category": 8,
+        "difficulty_pm1": 8
+      },
+      "s1": {
+        "language": 20,
+        "script_purity": 13,
+        "structure": 18,
+        "labels": 19,
+        "word_count": 20,
+        "no_repetition": 20,
+        "urgency": 8,
+        "category": 9,
+        "difficulty_pm1": 8
+      },
+      "s2": {
+        "language": 20,
+        "script_purity": 10,
+        "structure": 19,
+        "labels": 20,
+        "word_count": 20,
+        "no_repetition": 20,
+        "urgency": 8,
+        "category": 6,
+        "difficulty_pm1": 9
+      }
+    },
+    "dpo_v2": {
+      "greedy": {
+        "language": 20,
+        "script_purity": 16,
+        "structure": 19,
+        "labels": 19,
+        "word_count": 20,
+        "no_repetition": 20,
+        "urgency": 7,
+        "category": 8,
+        "difficulty_pm1": 7
+      },
+      "s1": {
+        "language": 20,
+        "script_purity": 14,
+        "structure": 18,
+        "labels": 19,
+        "word_count": 20,
+        "no_repetition": 20,
+        "urgency": 12,
+        "category": 9,
+        "difficulty_pm1": 6
+      },
+      "s2": {
+        "language": 20,
+        "script_purity": 14,
+        "structure": 20,
+        "labels": 20,
+        "word_count": 20,
+        "no_repetition": 20,
+        "urgency": 10,
+        "category": 7,
+        "difficulty_pm1": 6
+      }
+    }
+  },
+  "val_tests": {
+    "dpo_v1": {
+      "language": {
+        "only_a": 0,
+        "only_b": 0,
+        "p": 1.0
+      },
+      "script_purity": {
+        "only_a": 12,
+        "only_b": 10,
+        "p": 0.8318119049072266
+      },
+      "structure": {
+        "only_a": 3,
+        "only_b": 1,
+        "p": 0.625
+      },
+      "labels": {
+        "only_a": 2,
+        "only_b": 0,
+        "p": 0.5
+      },
+      "word_count": {
+        "only_a": 0,
+        "only_b": 0,
+        "p": 1.0
+      },
+      "no_repetition": {
+        "only_a": 0,
+        "only_b": 0,
+        "p": 1.0
+      },
+      "urgency": {
+        "only_a": 10,
+        "only_b": 4,
+        "p": 0.1795654296875
+      },
+      "category": {
+        "only_a": 7,
+        "only_b": 9,
+        "p": 0.803619384765625
+      },
+      "difficulty_pm1": {
+        "only_a": 5,
+        "only_b": 9,
+        "p": 0.4239501953125
+      }
+    },
+    "dpo_v2": {
+      "language": {
+        "only_a": 0,
+        "only_b": 0,
+        "p": 1.0
+      },
+      "script_purity": {
+        "only_a": 10,
+        "only_b": 14,
+        "p": 0.5412561893463135
+      },
+      "structure": {
+        "only_a": 3,
+        "only_b": 1,
+        "p": 0.625
+      },
+      "labels": {
+        "only_a": 2,
+        "only_b": 0,
+        "p": 0.5
+      },
+      "word_count": {
+        "only_a": 0,
+        "only_b": 0,
+        "p": 1.0
+      },
+      "no_repetition": {
+        "only_a": 0,
+        "only_b": 0,
+        "p": 1.0
+      },
+      "urgency": {
+        "only_a": 4,
+        "only_b": 4,
+        "p": 1.0
+      },
+      "category": {
+        "only_a": 6,
+        "only_b": 9,
+        "p": 0.60723876953125
+      },
+      "difficulty_pm1": {
+        "only_a": 3,
+        "only_b": 1,
+        "p": 0.625
+      }
+    }
+  },
+  "bench": {
+    "n_questions": 28,
+    "totals": {
+      "sft": 77.0,
+      "dpo_v1": 78.66666666666667,
+      "dpo_v2": 72.66666666666667
+    },
+    "per_run": {
+      "sft": {
+        "greedy": 63,
+        "s1": 78,
+        "s2": 90
+      },
+      "dpo_v1": {
+        "greedy": 61,
+        "s1": 112,
+        "s2": 63
+      },
+      "dpo_v2": {
+        "greedy": 81,
+        "s1": 85,
+        "s2": 52
+      }
+    },
+    "tests": {
+      "dpo_v1": {
+        "diff": 1.6666666666666665,
+        "ci95": [
+          -37.666666666666664,
+          40.0
+        ],
+        "perm_p": 0.9372531373431329,
+        "wins": 13,
+        "losses": 8,
+        "sign_p": 0.38331031799316406
+      },
+      "dpo_v2": {
+        "diff": -4.333333333333333,
+        "ci95": [
+          -35.333333333333336,
+          23.0
+        ],
+        "perm_p": 0.8028098595070247,
+        "wins": 11,
+        "losses": 12,
+        "sign_p": 1.0
+      }
+    }
+  },
+  "pairwise": {
+    "dpo_v1": {
+      "wins": 27,
+      "losses": 28,
+      "ties": 95,
+      "n": 150,
+      "q_wins": 14,
+      "q_losses": 15,
+      "q_ties": 21,
+      "sign_p": 1.0,
+      "first_position_share": 0.8166666666666667
+    },
+    "dpo_v2": {
+      "wins": 26,
+      "losses": 32,
+      "ties": 92,
+      "n": 150,
+      "q_wins": 13,
+      "q_losses": 16,
+      "q_ties": 21,
+      "sign_p": 0.711071103811264,
+      "first_position_share": 0.8066666666666666
+    }
+  },
+  "script_purity": {
+    "sft": {
+      "greedy": 12,
+      "s1": 19,
+      "s2": 19
+    },
+    "dpo_v1": {
+      "greedy": 13,
+      "s1": 18,
+      "s2": 17
+    },
+    "dpo_v2": {
+      "greedy": 13,
+      "s1": 16,
+      "s2": 15
+    }
+  },
+  "mean_words": {
+    "sft": 76.08666666666667,
+    "dpo_v1": 75.34666666666666,
+    "dpo_v2": 73.80666666666667
+  }
+}

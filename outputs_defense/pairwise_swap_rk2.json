@@ -1,0 +1,416 @@
+{
+ "yandexgpt-lite": {
+  "summary": {
+   "judge": "yandexgpt-lite",
+   "n": 50,
+   "wins_sft": 9,
+   "wins_dpo": 15,
+   "ties_by_position": 26,
+   "p": 0.30745625495910645,
+   "first_position_share": 0.76,
+   "position_bias_p": 1.8100026213029256e-07
+  },
+  "rows": [
+   {
+    "id": "plants-sft-public-val-014",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-028",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-032",
+    "winner": "x",
+    "picks": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-034",
+    "winner": "x",
+    "picks": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-035",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-036",
+    "winner": "x",
+    "picks": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-037",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-039",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-045",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-048",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-050",
+    "winner": "x",
+    "picks": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-051",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-065",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-066",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-069",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-075",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-088",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-094",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-096",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-sft-public-val-100",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-001",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-002",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-003",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-006",
+    "winner": "x",
+    "picks": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "plants-bench-public-012",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-013",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-018",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-019",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-025",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-029",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-042",
+    "winner": "x",
+    "picks": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "plants-bench-public-043",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-047",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-052",
+    "winner": "x",
+    "picks": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "plants-bench-public-058",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-061",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-062",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-063",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-067",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-070",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-071",
+    "winner": "x",
+    "picks": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "plants-bench-public-072",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-079",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-084",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-085",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-086",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-091",
+    "winner": "x",
+    "picks": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "plants-bench-public-092",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-095",
+    "winner": "y",
+    "picks": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "plants-bench-public-099",
+    "winner": "tie",
+    "picks": [
+     "A",
+     "A"
+    ]
+   }
+  ]
+ }
+}
